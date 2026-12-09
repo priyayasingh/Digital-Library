@@ -228,7 +228,7 @@ Through this project, we explored:
 
 <div align="center">
 
-### Priya Singh
+### Priya Singh , Riddhima dwivedi and Preet bhagat
 
 Computer Science & Engineering
 
