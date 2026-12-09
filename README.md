@@ -100,25 +100,6 @@ flowchart TD
 
 ---
 
-## 📸 Application Screenshots
-
-Add actual screenshots of your running application to the `screenshots` folder.
-
-<div align="center">
-
-| Dashboard | Book Management |
-|:---:|:---:|
-| ![Dashboard](screenshots/dashboard.png) | ![Books](screenshots/books.png) |
-
-| Student Management | Issue & Return |
-|:---:|:---:|
-| ![Students](screenshots/students.png) | ![Issue Return](screenshots/issue-return.png) |
-
-| Fine Calculator | Library History |
-|:---:|:---:|
-| ![Fine Calculator](screenshots/fine-calculator.png) | ![Library History](screenshots/history.png) |
-
-</div>
 
 ---
 
