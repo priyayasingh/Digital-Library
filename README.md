@@ -1,20 +1,18 @@
 <div align="center">
 
+<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=400&fit=crop" width="100%" alt="Library"/>
+
 # 📚 DIGITAL LIBRARY
 
 ### Your Library, Digitally Connected.
 
-A Smart Library Management System with Automated Fine Calculation.
-
-<br>
+**A Smart Library Management System with Automated Fine Calculation**
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white)
-
-<br>
 
 **✨ Simplifying library operations through technology.**
 
@@ -24,88 +22,70 @@ A Smart Library Management System with Automated Fine Calculation.
 
 ## 🌟 About The Project
 
-Managing a library involves handling books, students, issue records, return dates and overdue fines. Managing these activities manually can be time-consuming and inefficient.
+Managing a library involves handling books, students, issue records, return dates and overdue fines.
 
 **Digital Library** is a web-based application developed using Java Spring Boot that simplifies everyday library operations through a centralized digital platform.
 
 It helps librarians manage books and students, track issued books, process returns and automatically calculate overdue fines.
-
-The application uses PostgreSQL for persistent data storage and is deployed using Render.
 
 ---
 
 ## 🚀 Key Features
 
 | Feature | Description |
-|:---|:---|
-| 📚 **Book Management** | Add, view and manage library books. |
-| 👨‍🎓 **Student Management** | Maintain student information and records. |
-| 📖 **Book Issuing** | Record book issue details and dates. |
-| ↩️ **Book Returns** | Process returns and calculate overdue fines. |
-| 💰 **Fine Calculator** | Automatically calculate fines at ₹5 per overdue day. |
-| 📋 **Library History** | Maintain records of library transactions. |
+|---|---|
+| 📚 Book Management | Add, view and manage library books. |
+| 👨‍🎓 Student Management | Maintain student information. |
+| 📖 Book Issuing | Record book issue details and dates. |
+| ↩️ Book Returns | Process returns and calculate overdue fines. |
+| 💰 Fine Calculator | Calculate fines at ₹5 per overdue day. |
+| 📋 Library History | Maintain library transaction records. |
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
-|:---|:---|
-| Java | Core programming language |
-| Spring Boot | Backend application framework |
-| Maven | Dependency management and build tool |
-| Thymeleaf | Dynamic HTML rendering |
-| HTML & CSS | Frontend structure and styling |
-| PostgreSQL | Relational database |
-| Supabase | Hosted PostgreSQL database |
-| Render | Application deployment |
+|---|---|
+| ☕ Java | Core programming language |
+| 🍃 Spring Boot | Backend framework |
+| 📦 Maven | Dependency management |
+| 🌱 Thymeleaf | Dynamic HTML rendering |
+| 🎨 HTML & CSS | Frontend |
+| 🐘 PostgreSQL | Relational database |
+| ⚡ Supabase | Hosted PostgreSQL |
+| ☁️ Render | Application deployment |
 
 ---
 
 ## ⚙️ How It Works
 
-```text
-       📚 DIGITAL LIBRARY
-
-              │
-              ▼
-       Manage Books
-              │
-              ▼
-       Register Students
-              │
-              ▼
-        Issue Books
-              │
-              ▼
-        Return Books
-              │
-              ▼
-      Calculate Fine
-              │
-              ▼
-      Update Library Records
+```mermaid
+flowchart TD
+    A[📚 Add Book] --> B[👨‍🎓 Register Student]
+    B --> C[📖 Issue Book]
+    C --> D[↩️ Return Book]
+    D --> E[💰 Calculate Fine]
+    E --> F[📋 Update Library Records]
 ```
 
-### 💰 Fine Calculation
+---
+
+## 💰 Smart Fine Calculation
 
 The application follows a simple fine calculation rule:
 
-**Fine = Number of Overdue Days × ₹5**
+### Fine = Overdue Days × ₹5
 
-Example:
-
-If a student returns a book 4 days after the due date:
+**Example:** If a student returns a book 4 days late:
 
 `4 × ₹5 = ₹20`
 
-The application calculates the applicable overdue fine during the return process.
+The applicable overdue fine is calculated during the return process.
 
 ---
 
 ## 🏗️ System Architecture
-
-The application follows a layered architecture:
 
 ```mermaid
 flowchart TD
@@ -114,43 +94,42 @@ flowchart TD
     C --> D[Controller Layer]
     D --> E[Service Layer]
     E --> F[Repository Layer]
-    F --> G[(PostgreSQL Database)]
+    F --> G[(Supabase PostgreSQL)]
     H[Render Hosting] -.-> C
-    I[Supabase] -.-> G
 ```
 
 ---
 
-## 📸 Application Preview
+## 📸 Application Screenshots
 
-Screenshots of the application will be added here.
+Add actual screenshots of your running application to the `screenshots` folder.
+
+<div align="center">
 
 | Dashboard | Book Management |
 |:---:|:---:|
-| Add dashboard screenshot | Add books screenshot |
+| ![Dashboard](screenshots/dashboard.png) | ![Books](screenshots/books.png) |
 
 | Student Management | Issue & Return |
 |:---:|:---:|
-| Add students screenshot | Add issue/return screenshot |
+| ![Students](screenshots/students.png) | ![Issue Return](screenshots/issue-return.png) |
 
 | Fine Calculator | Library History |
 |:---:|:---:|
-| Add fine calculator screenshot | Add history screenshot |
+| ![Fine Calculator](screenshots/fine-calculator.png) | ![Library History](screenshots/history.png) |
+
+</div>
 
 ---
 
 ## 💻 Getting Started
 
-Follow these steps to run the project locally.
-
 ### Prerequisites
-
-Make sure you have installed:
 
 - Java 21
 - Maven
 - Git
-- An IDE such as IntelliJ IDEA or VS Code
+- IntelliJ IDEA or VS Code
 
 ### 1. Clone the Repository
 
@@ -164,11 +143,11 @@ git clone https://github.com/priyayasingh/Digital-Library.git
 cd Digital-Library
 ```
 
-### 3. Configure Database
+### 3. Configure the Database
 
-Configure your PostgreSQL database connection in the application configuration.
+Configure your PostgreSQL connection using environment variables or your application configuration.
 
-Keep database credentials private and use environment variables for sensitive information.
+Keep your database credentials private.
 
 ### 4. Run the Application
 
@@ -178,29 +157,23 @@ mvn spring-boot:run
 
 ### 5. Open in Browser
 
-```text
-http://localhost:8080
-```
+`http://localhost:8080`
 
 ---
 
 ## ☁️ Deployment
 
-The application uses:
-
-- **Render** – Hosting the Spring Boot application.
-- **Supabase** – PostgreSQL database hosting.
-
-The deployed application connects to the hosted database to maintain persistent library records.
+| Platform | Purpose |
+|---|---|
+| Render | Spring Boot application hosting |
+| Supabase | PostgreSQL database hosting |
 
 ---
 
 ## 🔮 Future Enhancements
 
-Some ideas for future development:
-
 - 📧 Email notifications for overdue books.
-- 🔍 Advanced book search and filtering.
+- 🔍 Advanced book search.
 - 📊 Library analytics dashboard.
 - 🔐 Role-based authentication.
 - 📱 Improved mobile experience.
@@ -211,30 +184,27 @@ Some ideas for future development:
 
 ## 🎓 Learning Outcomes
 
-Through this project, we explored:
-
 - Java application development.
 - Spring Boot architecture.
 - Database connectivity using PostgreSQL.
 - CRUD operations.
 - MVC architecture.
-- Backend and frontend integration.
+- Frontend and backend integration.
 - Application deployment.
 - Real-world problem solving.
 
 ---
 
-## 👩‍💻 Developer
+## 👩‍💻 Development Team
 
 <div align="center">
 
-### Priya Singh , Riddhima dwivedi and Preet bhagat
+### Built with ☕ Java and 💙 teamwork
 
-Computer Science & Engineering
-
-**Built with ☕ Java and 💙 passion for technology.**
-
-[![GitHub](https://img.shields.io/badge/GitHub-priyayasingh-181717?style=for-the-badge&logo=github)](https://github.com/priyayasingh)
+| Priya Singh | Riddhima Dwivedi | Preet Bhagat |
+|:---:|:---:|:---:|
+| Developer | Developer | Developer |
+| CSE | CSE | CSE |
 
 </div>
 
@@ -244,8 +214,8 @@ Computer Science & Engineering
 
 ### ✨ DIGITAL LIBRARY
 
-**Making Library Management Smarter, Simpler and More Efficient.**
+*Making Library Management Smarter, Simpler and More Efficient.*
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you like this project, consider giving it a star!
 
 </div>
