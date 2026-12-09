@@ -14,6 +14,6 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /workspace/target/digital-library-0.0.1-SNAPSHOT.jar ./app.jar
 
-ENV SQLITE_DB_PATH=/data/digitallibrary.db
+ENV SPRING_PROFILES_ACTIVE=render
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
