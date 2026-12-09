@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Books | CMRIT Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('return')}"></aside>
+    <main class="main-content transaction-container">
+    <h1>Return a Book</h1>
+    <p class="form-message" role="alert" th:if="${error}" th:text="${error}"></p>
+    <p class="form-success" role="status" th:if="${success}" th:text="${success}"></p>
+
+    <section class="transaction-card return-confirmation" th:if="${returnedIssue != null}">
+        <h2>Return Confirmed</h2>
+        <div class="confirmation-details">
+            <p><strong>Student:</strong> <span th:text="${returnedIssue.student.name}"></span></p>
+            <p><strong>Book:</strong> <span th:text="${returnedIssue.book.title}"></span></p>
+            <p><strong>Return date:</strong> <span th:text="${#calendars.format(returnedIssue.actualReturnDate, 'dd-MM-yyyy')}"></span></p>
+            <p><strong>Late days:</strong> <span th:text="${returnedIssue.lateDays}"></span></p>
+            <p><strong>Fine:</strong> <span th:text="${'₹' + returnedIssue.fine}"></span></p>
+        </div>
+    </section>
+
+    <h2>Currently Issued Books</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Issue ID</th>
+                <th>Student</th>
+                <th>USN</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Actual Return Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="issue : ${activeIssues}">
+                <td th:text="${issue.id}"></td>
+                <td th:text="${issue.student.name}"></td>
+                <td th:text="${issue.student.usn}"></td>
+                <td th:text="${issue.book.title}"></td>
+                <td th:text="${#calendars.format(issue.issueDate, 'dd-MM-yyyy')}"></td>
+                <td th:text="${#calendars.format(issue.dueDate, 'dd-MM-yyyy')}"></td>
+                <td>
+                    <form class="return-form" th:action="@{/return-books/{id}(id=${issue.id})}" method="post">
+                        <input type="text" name="actualReturnDate" placeholder="DD-MM-YYYY"
+                               aria-label="Actual return date in DD-MM-YYYY format" required>
+                        <button type="submit">Return</button>
+                    </form>
+                    <small>Enter date in DD-MM-YYYY format.</small>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(activeIssues)}">
+                <td class="empty-state" colspan="7">There are no books currently issued for return.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <a class="back-link" href="/">← Back to Home</a>
+    </main>
+    <footer class="site-footer">
+        <span>CMR Institute of Technology · Digital Library</span>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<aside class="sidebar" xmlns:th="http://www.thymeleaf.org"
+       th:fragment="sidebar(activePage)">
+    <a class="sidebar-brand" th:href="@{/}">
+        <span class="brand-mark" aria-hidden="true">DL</span>
+        <span>
+            <strong>Digital Library</strong>
+            <small>CMR Institute of Technology</small>
+        </span>
+    </a>
+
+    <p class="sidebar-label">LIBRARY</p>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <a th:href="@{/}" th:classappend="${activePage == 'home'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span>
+        </a>
+        <a th:href="@{/books}" th:classappend="${activePage == 'books'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">▤</span><span>Books</span>
+        </a>
+        <a th:href="@{/students}" th:classappend="${activePage == 'students'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">♙</span><span>Students</span>
+        </a>
+        <a th:href="@{/issue-books}" th:classappend="${activePage == 'issue'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">↗</span><span>Issue Books</span>
+        </a>
+        <a th:href="@{/return-books}" th:classappend="${activePage == 'return'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">↙</span><span>Return Books</span>
+        </a>
+        <a th:href="@{/calculator}" th:classappend="${activePage == 'calculator'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">₹</span><span>Fine Calculator</span>
+        </a>
+        <a th:href="@{/records}" th:classappend="${activePage == 'records'} ? ' is-active' : ''">
+            <span class="nav-icon" aria-hidden="true">▦</span><span>Library Records</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-note">
+        <span aria-hidden="true">✦</span>
+        <p>A quiet place for curious minds.</p>
+    </div>
+</aside>

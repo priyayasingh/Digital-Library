@@ -1,0 +1,9 @@
+.git
+.idea
+.vscode
+target
+build
+digitallibrary.db
+digitallibrary.db-journal
+*.db-wal
+*.db-shm

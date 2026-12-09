@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${errorTitle} + ' | CMRIT Digital Library'">Application Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('')}"></aside>
+    <main class="main-content error-page">
+    <section class="error-card">
+        <p class="calculator-label">CMRIT DIGITAL LIBRARY</p>
+        <h1 th:text="${errorTitle}">Request could not be completed</h1>
+        <p th:text="${errorMessage}">Please check your information and try again.</p>
+        <p class="error-code" th:if="${statusCode}" th:text="'Error code: ' + ${statusCode}"></p>
+        <div class="error-actions">
+            <a th:href="${retryUrl}">Try Again</a>
+            <a class="secondary" th:href="@{/}">Return Home</a>
+        </div>
+    </section>
+    </main>
+
+<footer class="site-footer">
+    <p>Digital Library Fine Calculator | CMRIT</p>
+</footer>
+</div>
+</body>
+</html>

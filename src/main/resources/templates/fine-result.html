@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Receipt | CMRIT Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('records')}"></aside>
+    <main class="main-content receipt-page">
+    <article class="receipt">
+        <p class="receipt-brand">CMR Institute of Technology · Digital Library</p>
+        <h1>Library Fine Receipt</h1>
+        <p class="receipt-id">Receipt ID: <strong th:text="${record.id}"></strong></p>
+
+        <p class="receipt-success" th:if="${success}" th:text="${success}"></p>
+
+        <div class="receipt-grid">
+            <div class="receipt-field">
+                <span>Student Name</span>
+                <strong th:text="${record.studentName}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Student USN</span>
+                <strong th:text="${record.studentId}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Book ID</span>
+                <strong th:text="${record.bookId}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Book Title</span>
+                <strong th:text="${record.bookTitle}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Due Date</span>
+                <strong th:text="${#calendars.format(record.dueDate, 'dd MMM yyyy')}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Actual Return Date</span>
+                <strong th:text="${#calendars.format(record.returnDate, 'dd MMM yyyy')}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Number of Late Days</span>
+                <strong th:text="${record.lateDays}"></strong>
+            </div>
+            <div class="receipt-field">
+                <span>Fine per Day</span>
+                <strong>₹5</strong>
+            </div>
+        </div>
+
+        <div class="receipt-total">
+            <span>Total Fine Amount</span>
+            <strong>₹<span th:text="${record.fine}"></span></strong>
+        </div>
+
+        <p class="on-time-message" th:if="${record.fine == 0}">
+            No fine applicable. The book was returned on time.
+        </p>
+
+        <div class="receipt-actions">
+            <button type="button" onclick="window.print()">Print Receipt</button>
+            <a class="secondary" th:href="@{/calculator}">Back to Calculator</a>
+            <a class="secondary" th:href="@{/records}">View All Records</a>
+            <a class="secondary" th:href="@{/}">Go to Home</a>
+        </div>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Digital Library Fine Calculator | CMRIT</p>
+</footer>
+</div>
+</body>
+</html>

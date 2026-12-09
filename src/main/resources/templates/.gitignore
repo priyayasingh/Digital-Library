@@ -1,0 +1,16 @@
+target/
+.idea/
+.vscode/
+*.db
+*.db-shm
+*.db-wal
+*_backup.db
+error.txt
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*_backup.db
+
+# Error logs
+error.txt

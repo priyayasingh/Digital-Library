@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Management | CMRIT</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('books')}"></aside>
+    <main class="main-content book-container">
+
+    <h1>Book Management</h1>
+
+    <div class="book-card">
+
+        <h2>Add New Book</h2>
+
+        <form th:action="@{/books/add}" method="post">
+
+            <label>Book title
+                <input type="text" name="title" placeholder="Book Title" required>
+            </label>
+
+            <label>Author
+                <input type="text" name="author" placeholder="Author Name" required>
+            </label>
+
+            <label>ISBN
+                <input type="text" name="isbn" placeholder="ISBN Number" required>
+            </label>
+
+            <label>Total copies
+                <input type="number" name="totalCopies" placeholder="Total Copies" min="1" required>
+            </label>
+
+            <button type="submit">＋ Add Book</button>
+
+        </form>
+
+        <p class="form-message" role="alert" th:if="${error}" th:text="${error}"></p>
+        <p class="form-success" role="status" th:if="${success}" th:text="${success}"></p>
+
+    </div>
+
+    <h2>Available Books</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Total Copies</th>
+                    <th>Available Copies</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="book : ${books}">
+
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${book.isbn}"></td>
+                    <td th:text="${book.totalCopies}"></td>
+                    <td th:text="${book.availableCopies}"></td>
+
+                    <td>
+                        <form th:action="@{/books/delete/{id}(id=${book.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="delete-button">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(books)}">
+                    <td colspan="7">No books added yet.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    </main>
+
+<footer class="site-footer">
+    <p>Digital Library Fine Calculator | CMRIT | 2026</p>
+</footer>
+</div>
+</body>
+</html>

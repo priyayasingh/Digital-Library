@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | CMRIT</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('students')}"></aside>
+    <main class="main-content student-container">
+
+    <h1>Student Management</h1>
+
+    <div class="student-card">
+
+        <h2>Add New Student</h2>
+
+        <form action="/students/add" method="post">
+
+            <label>Student name
+                <input type="text" name="name" placeholder="Student Name" required>
+            </label>
+
+            <label>Student USN
+                <input type="text" name="usn" placeholder="Student USN" required>
+            </label>
+
+            <label>Department
+                <input type="text" name="department" placeholder="Department (e.g. CSE)" required>
+            </label>
+
+            <button type="submit">＋ Add Student</button>
+
+        </form>
+
+        <p class="form-message" role="alert" th:if="${error}" th:text="${error}"></p>
+        <p class="form-success" role="status" th:if="${success}" th:text="${success}"></p>
+
+    </div>
+
+    <h2>Registered Students</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>Department</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="student : ${students}">
+
+                    <td th:text="${student.id}"></td>
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.usn}"></td>
+                    <td th:text="${student.department}"></td>
+
+                    <td>
+                        <form th:action="@{/students/delete/{id}(id=${student.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="delete-button">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="5">No students registered yet.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    </main>
+
+<footer class="site-footer">
+    <p>Digital Library Fine Calculator | CMRIT | 2026</p>
+</footer>
+</div>
+</body>
+</html>

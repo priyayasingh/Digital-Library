@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fine Calculator | CMRIT Digital Library</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('calculator')}"></aside>
+    <main class="main-content calculator-section">
+
+    <div class="calculator-card">
+
+        <p class="calculator-label">CMRIT DIGITAL LIBRARY</p>
+
+        <h1>Fine Calculator</h1>
+
+        <p class="calculator-description">
+            Calculate your library late-return fine easily.
+        </p>
+
+        <div class="error-message" role="alert" aria-live="assertive" th:if="${error}">
+            <strong>Unable to calculate fine</strong>
+            <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/calculate}" method="post">
+
+            <label for="studentId">Student USN / ID</label>
+            <input type="text"
+                   id="studentId"
+                   name="studentId"
+                   th:value="${studentId}"
+                   required>
+
+            <label for="studentName">Student Name</label>
+            <input type="text"
+                   id="studentName"
+                   name="studentName"
+                   th:value="${studentName}"
+                   required>
+
+            <label for="bookId">Book ID</label>
+            <input type="text"
+                   id="bookId"
+                   name="bookId"
+                   th:value="${bookId}"
+                   required>
+
+            <label for="bookTitle">Book Title</label>
+            <input type="text"
+                   id="bookTitle"
+                   name="bookTitle"
+                   th:value="${bookTitle}"
+                   required>
+
+            <label for="dueDate">Book Due Date</label>
+            <input type="text"
+                   id="dueDate"
+                   name="dueDate"
+                   placeholder="DD-MM-YYYY"
+                   inputmode="numeric"
+                   autocomplete="off"
+                   th:value="${dueDate}"
+                   required>
+            <p class="date-format-note">Enter date in DD-MM-YYYY format.</p>
+
+            <label for="returnDate">Actual Return Date</label>
+            <input type="text"
+                   id="returnDate"
+                   name="returnDate"
+                   placeholder="DD-MM-YYYY"
+                   inputmode="numeric"
+                   autocomplete="off"
+                   th:value="${returnDate}"
+                   required>
+            <p class="date-format-note">Enter date in DD-MM-YYYY format.</p>
+
+            <div class="calculator-buttons">
+
+                <button type="submit">
+                    Calculate Fine →
+                </button>
+
+                <button type="button"
+                        class="clear-button"
+                        onclick="window.location.href='/calculator'">
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="success-message" th:if="${success}" th:text="${success}"></div>
+
+        <div class="fine-note">
+            Library fine rate: ₹5 per late day
+        </div>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <p>Digital Library Fine Calculator | CMRIT Project</p>
+</footer>
+</div>
+</body>
+</html>

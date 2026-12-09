@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Books | CMRIT Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="site-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar('issue')}"></aside>
+    <main class="main-content transaction-container">
+    <h1>Issue a Book</h1>
+    <section class="transaction-card">
+        <p class="form-message" role="alert" th:if="${error}" th:text="${error}"></p>
+        <p class="form-success" role="status" th:if="${success}" th:text="${success}"></p>
+        <form class="issue-form" th:action="@{/issue-books}" method="post">
+            <label for="studentId">Student
+                <select id="studentId" name="studentId" required>
+                    <option value="" selected disabled>Select a student</option>
+                    <option th:each="student : ${students}"
+                            th:value="${student.id}"
+                            th:text="${student.usn + ' — ' + student.name}"></option>
+                </select>
+            </label>
+            <label for="bookId">Book
+                <select id="bookId" name="bookId" required>
+                    <option value="" selected disabled>Select a book</option>
+                    <option th:each="book : ${books}"
+                            th:value="${book.id}"
+                            th:disabled="${book.availableCopies == 0}"
+                            th:text="${book.title + ' — ' + book.availableCopies + ' available'}"></option>
+                </select>
+            </label>
+            <label for="issueDate">Issue date
+                <input id="issueDate" name="issueDate" type="text" placeholder="DD-MM-YYYY" required>
+                <small>Enter date in DD-MM-YYYY format.</small>
+            </label>
+            <label for="dueDate">Due date
+                <input id="dueDate" name="dueDate" type="text" placeholder="DD-MM-YYYY" required>
+                <small>Enter date in DD-MM-YYYY format.</small>
+            </label>
+            <button type="submit">Issue Book</button>
+        </form>
+        <p class="empty-state" th:if="${#lists.isEmpty(students)}">Add a student before issuing a book.</p>
+        <p class="empty-state" th:if="${#lists.isEmpty(books)}">Add a book before issuing it.</p>
+    </section>
+
+    <h2>Currently Issued Books</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Issue ID</th>
+                <th>Student</th>
+                <th>USN</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="issue : ${activeIssues}">
+                <td th:text="${issue.id}"></td>
+                <td th:text="${issue.student.name}"></td>
+                <td th:text="${issue.student.usn}"></td>
+                <td th:text="${issue.book.title}"></td>
+                <td th:text="${#calendars.format(issue.issueDate, 'dd-MM-yyyy')}"></td>
+                <td th:text="${#calendars.format(issue.dueDate, 'dd-MM-yyyy')}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(activeIssues)}">
+                <td class="empty-state" colspan="6">There are no books currently issued.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <a class="back-link" href="/">← Back to Home</a>
+    </main>
+    <footer class="site-footer">
+        <span>CMR Institute of Technology · Digital Library</span>
+    </footer>
+</div>
+</body>
+</html>
